@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>GMDSS (SRC) Knowledge Check</title><link rel="icon" href="data:,">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef3f7;--cd:#fff;--tx:#0d2238;--mu:#5a6e80;--ac:#0a3d62;--rd:#d62828;--yl:#f7b500;--ok:#15803d;--bd:#cfdae4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#08141f;--cd:#102333;--tx:#e8f0f7;--mu:#93a8ba;--ac:#5aa9e6;--bd:#223a4f;--ok:#4ade80}}
+:root[data-theme=dark]{--bg:#08141f;--cd:#102333;--tx:#e8f0f7;--mu:#93a8ba;--ac:#5aa9e6;--bd:#223a4f;--ok:#4ade80}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Trebuchet MS",Verdana,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font:700 26px/1.15 Georgia,serif;margin:8px 0}
+.flags{display:flex;gap:4px;margin:14px 0}.flags i{flex:1;height:10px;border-radius:2px;background:var(--bd);transition:.4s}
+.flags i.on{background:var(--yl)}.flags i.on:nth-child(3n){background:var(--rd)}.flags i.on:nth-child(3n+1){background:var(--ac)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:18px;margin:12px 0}
+.card.in{animation:sl .45s cubic-bezier(.2,.9,.3,1.2)}@keyframes sl{from{opacity:0;transform:translateX(40px) rotate(1.5deg)}}
+.q{font:600 19px/1.35 Georgia,serif;margin:0 0 14px}.n{color:var(--mu);font-size:14px}
+input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:2px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+input:focus{outline:none;border-color:var(--ac)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 18px;background:var(--ac);color:#fff;font-weight:700;transition:transform .15s}
+button:active{transform:scale(.95)}a.btn{font-weight:700;background:var(--ac);color:#fff;text-decoration:none;border-radius:10px;padding:12px 18px}button.g{background:transparent;color:var(--ac);border:2px solid var(--bd)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button:not(.g):not(.p.s){color:#06121c}}
+.row{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.ph{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;margin:8px 0}.ph b{font:700 22px Georgia,serif;text-align:center;color:var(--rd)}
+.sc{margin:14px 0 6px;font-weight:700}.opts{display:flex;flex-wrap:wrap;gap:6px}
+.p{padding:8px 12px;background:var(--bg);color:var(--tx);border:2px solid var(--bd);font-weight:600}.p.s{background:var(--ac);border-color:var(--ac);color:#fff}
+.ring{display:block;margin:6px auto}.big{font:700 40px Georgia,serif;text-anchor:middle}
+.ok{color:var(--ok)}.bad{color:var(--rd)}.rv{border-left:4px solid var(--bd);padding:2px 12px;margin:12px 0}.rv.ok{border-color:var(--ok)}.rv.bad{border-color:var(--rd)}.rv.pt{border-color:var(--yl)}
+.f{position:fixed;top:-30px;font-size:24px;animation:fall 3s linear forwards;pointer-events:none;z-index:9}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left}
+textarea{width:100%;box-sizing:border-box;min-height:60px;background:var(--bg);color:var(--tx);border:2px solid var(--bd);border-radius:10px;padding:8px}
+.shake{animation:sh .4s}@keyframes sh{30%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.np{display:none}body{background:#fff;color:#000}}
+</style></head><body><main id="app"></main>
+<script>
+// PASTE YOUR FORM LINK BETWEEN THE QUOTES (Formspree or Google Apps Script). Leave empty to show students a results code instead.
+const SUBMIT_URL="";
+// OPTIONAL: your email address, so students get an "Email my result" button.
+const INSTRUCTOR_EMAIL="";
+const N=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const L=["Safety (Sécurité)","Urgency (PAN-PAN)","Distress (MAYDAY)","None"],LK=["S","U","D","N"];
+const NATO="alfa bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey xray yankee zulu".split(" ");
+const ALT={alfa:["alpha"],juliet:["juliett"],xray:["xray"],whiskey:["whisky"]};
+function newSet(){const idx=[...NATO.keys()].sort(()=>Math.random()-.5).slice(0,10);Q[0].l=idx.map(i=>NATO[i][0].toUpperCase());Q[0].a=idx.map(i=>NATO[i]);Q[0].k=idx.map(i=>NATO[i][0].toUpperCase()+" = "+NATO[i][0].toUpperCase()+NATO[i].slice(1)).join(", ")}
+const Q=[
+{q:"Write down the phonetic word for each of these letters:",t:"ph",l:[],a:[],k:""},
+{q:"Under what circumstances would you send a MAYDAY message?",g:[["grave"],["imminent"]],k:"When a vessel, vehicle, aircraft or person is in grave and imminent danger"},
+{q:"What is the function of Channel 13?",g:[["bridge"]],k:"Bridge-to-bridge working (navigational safety)"},
+{q:"What prowords are used to confirm initial receipt of a VOICE distress message?",g:[["received"]],k:"RECEIVED MAYDAY"},
+{q:"If you hear the words “SEELONCE MAYDAY” on the radio, what does it mean?",g:[["silence","stop transmitting","cease"]],k:"Radio silence: a distress is in progress and all other stations must stop transmitting"},
+{q:"What word would you use at the end of a transmission when you expect a reply?",g:[["over"]],k:"Over"},
+{q:"On which channel should you contact a marina in the UK?",g:[["80","37","channel m"]],k:"Channel 80 (or Channel M)"},
+{q:"Why can two vessels not speak to each other on the UK marina channel?",g:[["duplex","two frequenc","different frequenc"]],k:"It is a duplex channel (separate transmit and receive frequencies)"},
+{q:"What is the maximum power output allowed for a VHF radio fitted to a motor cruiser or yacht?",g:[["25"]],k:"25 watts"},
+{q:"Who issues radio licences and MMSI numbers in the UK?",g:[["ofcom"]],k:"Ofcom"},
+{q:"On which VHF channel should a Sécurité message be sent?",g:[["16"]],k:"Channel 16"},
+{q:"What voice messages are allowed on VHF Channel 70?",g:[["none","no voice","dsc","digital"]],k:"None: Channel 70 is reserved for DSC (digital) only"},
+{q:"Who do you have to register an EPIRB with on purchase?",g:[["beacon registry","falmouth","mca","coastguard"]],k:"The UK Beacon Registry (HM Coastguard, Falmouth)"},
+{q:"What causes a SART to go from the PASSIVE to ACTIVE state?",g:[["radar","x band","9 ghz","3 cm"]],k:"When it is interrogated by a 3 cm (X-band, 9 GHz) radar"},
+{q:"Which digital alert / announcement would you send for the following scenarios?",t:"gr",s:["A crew member has fallen overboard","A crew member has a badly broken wrist","A vessel is sighted on fire, no MAYDAY heard","A large semi-submerged container is sighted","A MAYDAY is heard, no response from Coastguard","You have an uncontrollable fire onboard"],a:["D","U","N","S","N","D"],alt:{2:"D",4:"D"},k:"a Distress · b Urgency · c None (MAYDAY RELAY also accepted) · d Safety · e None (MAYDAY RELAY also accepted) · f Distress"}];
+const ed=(a,b)=>{const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1)):j}return m[a.length][b.length]};
+const hit=(n,k)=>n.includes(k)||(k.length>=5&&k.indexOf(" ")<0&&n.split(" ").some(w=>Math.abs(w.length-k.length)<=2&&ed(w,k)<=(k.length>=8?2:1)));
+const mark=(q,a)=>{a=a||[];if(q.t=="ph")return q.a.filter((w,i)=>{const n=N(a[i]||"").replace(/ /g," ");return n&&[w,...(ALT[w]||[])].some(c=>ed(n,c)<=(c.length>=6?2:1))}).length/q.a.length;if(q.t=="gr")return q.a.filter((w,i)=>a[i]==w||(q.alt&&q.alt[i]==a[i])).length/q.a.length;const n=N(a||"");return q.g.every(g=>g.some(k=>hit(n,k)))?1:0};
+const A=document.getElementById("app"),h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let name="",i=0,ans=[],db=null,isOwner=false,R=[];
+const flags=()=>{const d=h("div","flags");Q.forEach((_,k)=>d.append(h("i",k<i?"on":"")));return d};
+const rain=e=>{for(let k=0;k<40;k++){const s=h("span","f",e[k%e.length]);s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*1.2+"s";document.body.append(s);setTimeout(()=>s.remove(),4500)}};
+function start(){A.replaceChildren();A.append(h("div","n","RYA Short Range Certificate"),h("h1",0,"GMDSS (SRC) Knowledge Check"));
+const c=h("div","card in");c.append(h("p",0,"15 questions on the RYA VHF Handbook. Type your name, answer each question, and your score appears at the end."));
+const inp=h("input");inp.type="text";inp.placeholder="Your full name";inp.value=name;const b=h("button",0,"Start the check");
+b.onclick=()=>{if(!inp.value.trim()){c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");inp.focus();return}name=inp.value.trim();i=0;ans=[];newSet();quiz()};
+const rw=h("div","row");rw.append(b);c.append(inp,rw);A.append(c);}
+function quiz(){A.replaceChildren(flags(),h("div","n","Question "+(i+1)+" of "+Q.length));const q=Q[i],c=h("div","card in");c.append(h("p","q",q.q));
+let cur=q.t=="ph"?[]:q.t=="gr"?[]:"";
+if(q.t=="ph")q.l.forEach((l,k)=>{const r=h("div","ph"),x=h("input");x.type="text";x.autocomplete="off";x.setAttribute("autocorrect","off");x.spellcheck=false;x.autocapitalize="none";x.oninput=()=>cur[k]=x.value;x.value=(ans[i]||[])[k]||"";cur[k]=x.value;r.append(h("b",0,l),x);c.append(r)});
+else if(q.t=="gr"){cur=(ans[i]||[]).slice();q.s.forEach((s,k)=>{c.append(h("div","sc","abcdef"[k]+". "+s));const o=h("div","opts");LK.forEach((key,m)=>{const p=h("button","p"+(cur[k]==key?" s":""),L[m]);p.onclick=()=>{cur[k]=key;[...o.children].forEach(z=>z.classList.remove("s"));p.classList.add("s")};o.append(p)});c.append(o)})}
+else{const x=h("input");x.type="text";x.autocomplete="off";x.setAttribute("autocorrect","off");x.spellcheck=false;x.autocapitalize="none";x.value=ans[i]||"";cur=x.value;x.oninput=()=>cur=x.value;c.append(x)}
+const r=h("div","row"),bk=h("button","g","Back"),nx=h("button",0,i==Q.length-1?"Finish":"Next");bk.disabled=i==0;bk.onclick=()=>{ans[i]=cur;i--;quiz()};nx.onclick=()=>{ans[i]=cur;if(i==Q.length-1)finish();else{i++;quiz()}};r.append(bk,nx);c.append(r);A.append(c)}
+const summary=p=>Q.map((q,k)=>(k+1)+". "+(k==0?Q[0].l.map((l,z)=>l+"="+((p.a[0]||[])[z]||"-")).join(", "):Array.isArray(p.a[k])?p.a[k].join(", "):p.a[k]||"(blank)")+" ["+(mark(q,p.a[k])==1?"correct":mark(q,p.a[k])>0?"partial":"wrong)+"]").join("\n");
+function pack(){const s=Q.reduce((t,q,k)=>t+mark(q,ans[k]),0);return{n:name,s:+s.toFixed(1),a:ans,d:new Date().toISOString().slice(0,16).replace("T"," ")}}
+async function finish(){i=Q.length;const p=pack(),pc=p.s/Q.length;A.replaceChildren(flags(),h("h1",0,"Well done, "+name.split(" ")[0]+"!"));
+const c=h("div","card in"),NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("viewBox","0 0 120 120");sv.setAttribute("width","170");sv.setAttribute("class","ring");
+const mk=(t,at)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);return e};
+const bg=mk("circle",{cx:60,cy:60,r:50,fill:"none","stroke-width":10,stroke:"var(--bd)"}),fg=mk("circle",{cx:60,cy:60,r:50,fill:"none","stroke-width":10,stroke:pc>=.8?"var(--ok)":"var(--yl)","stroke-linecap":"round","stroke-dasharray":314,"stroke-dashoffset":314,transform:"rotate(-90 60 60)",style:"transition:stroke-dashoffset 1.6s ease"});
+const tx=mk("text",{x:60,y:70,class:"big",fill:"currentColor","font-size":30});tx.textContent="0";sv.append(bg,fg,tx);c.append(sv);
+setTimeout(()=>fg.setAttribute("stroke-dashoffset",314*(1-pc)),60);let v=0;const iv=setInterval(()=>{v+=.25;if(v>=p.s){v=p.s;clearInterval(iv)}tx.textContent=(v%1?v.toFixed(1):v)+"/"+Q.length},40);
+c.append(h("p","n",pc>=.8?"Excellent. You are ready for the exam.":pc>=.6?"Good effort. Review the red items below.":"Keep going. Re-read the handbook sections for the red items."));
+const st=h("p","n","Sending your result to your instructor...");c.append(st);A.append(c);if(pc>=.8)rain(["⚓","🛟","🌊","⭐"]);
+let ok=false;if(SUBMIT_URL){try{await fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:p.n,score:p.s+"/"+Q.length,date:p.d,answers:summary(p)})});ok=true}catch(e){}}
+if(ok)st.textContent="Result submitted. If your instructor doesn’t get it, use Share below.";else{const code="SRC1:"+btoa(unescape(encodeURIComponent(JSON.stringify(p))));st.textContent="Send your result with the button below, or give your instructor this code (or a screenshot):";const t=h("textarea");t.value=code;t.readOnly=true;t.onclick=()=>t.select();c.append(t)}
+const msg="GMDSS (SRC) Knowledge Check\n"+p.n+": "+p.s+"/"+Q.length+" ("+p.d+")\n\n"+summary(p),bx=h("div","row");
+if(navigator.share){const b=h("button",0,"Share my result");b.onclick=()=>navigator.share({title:"SRC Knowledge Check",text:msg}).catch(()=>{});bx.append(b)}
+if(INSTRUCTOR_EMAIL){const a=h("a","btn","Email my result");a.href="mailto:"+INSTRUCTOR_EMAIL+"?subject="+encodeURIComponent("SRC Knowledge Check - "+p.n)+"&body="+encodeURIComponent(msg);bx.append(a)}
+c.append(bx);
+const rv=h("div");Q.forEach((q,k)=>{const m=mark(q,ans[k]),d=h("div","rv "+(m==1?"ok":m>0?"pt":"bad"));d.append(h("b",0,(k+1)+". "+q.q));
+const a=ans[k],sh=q.t=="ph"||q.t=="gr"?(q.t=="gr"?q.a.map((x,z)=>"abcdef"[z]+" "+(a&&a[z]?L[LK.indexOf(a[z])]:"–")).join(" · "):Q[0].l.map((l,z)=>l+"="+((a||[])[z]||"–")).join(", ")):a;d.append(h("div","n","You: "+(sh||"(blank)")));if(m<1)d.append(h("div",0,"Answer: "+q.k));rv.append(d)});A.append(rv)}
+
+start();
+
+</script></body></html>
