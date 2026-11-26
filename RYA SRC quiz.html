@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>GMDSS (SRC) Knowledge Check</title><link rel="icon" href="data:,">
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>GMDSS (SRC) Knowledge Check</title><link rel="icon" href="data:">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef3f7;--cd:#fff;--tx:#0d2238;--mu:#5a6e80;--ac:#0a3d62;--rd:#d62828;--yl:#f7b500;--ok:#15803d;--bd:#cfdae4}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#08141f;--cd:#102333;--tx:#e8f0f7;--mu:#93a8ba;--ac:#5aa9e6;--bd:#223a4f;--ok:#4ade80}}
@@ -42,7 +42,7 @@ function newSet(){const idx=[...NATO.keys()].sort(()=>Math.random()-.5).slice(0,
 const Q=[
 {q:"Write down the phonetic word for each of these letters:",t:"ph",l:[],a:[],k:""},
 {q:"Under what circumstances would you send a MAYDAY message?",g:[["grave"],["imminent"]],k:"When a vessel, vehicle, aircraft or person is in grave and imminent danger"},
-{q:"What is the function of Channel 13?",g:[["bridge"]],k:"Bridge-to-bridge working (navigational safety)"},
+{q:"What is the function of Channel 13?",g:[["bridge"],["navigational","navigation","navigating","nav"],["safety"]],k:"Bridge-to-bridge working (navigational safety)"},
 {q:"What prowords are used to confirm initial receipt of a VOICE distress message?",g:[["received"]],k:"RECEIVED MAYDAY"},
 {q:"If you hear the words “SEELONCE MAYDAY” on the radio, what does it mean?",g:[["silence","stop transmitting","cease"]],k:"Radio silence: a distress is in progress and all other stations must stop transmitting"},
 {q:"What word would you use at the end of a transmission when you expect a reply?",g:[["over"]],k:"Over"},
@@ -57,7 +57,7 @@ const Q=[
 {q:"Which digital alert / announcement would you send for the following scenarios?",t:"gr",s:["A crew member has fallen overboard","A crew member has a badly broken wrist","A vessel is sighted on fire, no MAYDAY heard","A large semi-submerged container is sighted","A MAYDAY is heard, no response from Coastguard","You have an uncontrollable fire onboard"],a:["D","U","N","S","N","D"],alt:{2:"D",4:"D"},k:"a Distress · b Urgency · c None (MAYDAY RELAY also accepted) · d Safety · e None (MAYDAY RELAY also accepted) · f Distress"}];
 const ed=(a,b)=>{const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1)):j}return m[a.length][b.length]};
 const hit=(n,k)=>n.includes(k)||(k.length>=5&&k.indexOf(" ")<0&&n.split(" ").some(w=>Math.abs(w.length-k.length)<=2&&ed(w,k)<=(k.length>=8?2:1)));
-const mark=(q,a)=>{a=a||[];if(q.t=="ph")return q.a.filter((w,i)=>{const n=N(a[i]||"").replace(/ /g," ");return n&&[w,...(ALT[w]||[])].some(c=>ed(n,c)<=(c.length>=6?2:1))}).length/q.a.length;if(q.t=="gr")return q.a.filter((w,i)=>a[i]==w||(q.alt&&q.alt[i]==a[i])).length/q.a.length;const n=N(a||"");return q.g.every(g=>g.some(k=>hit(n,k)))?1:0};
+const mark=(q,a)=>{a=a||[];if(q.t=="ph")return q.a.filter((w,i)=>{const n=N(a[i]||"").replace(/ /g," ");return n&&[w,...(ALT[w]||[])].some(c=>ed(n,c)<=(c.length>=6?2:1))}).length/q.a.length;if(q.t=="gr")return q.a.filter((w,i)=>a[i]==w||(q.alt&&q.alt[i]==a[i])).length/q.a.length;const n=N(a||"");return q.g&&q.g.every(g=>g.some(k=>hit(n,k)))?1:0};
 const A=document.getElementById("app"),h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let name="",i=0,ans=[],db=null,isOwner=false,R=[];
 const flags=()=>{const d=h("div","flags");Q.forEach((_,k)=>d.append(h("i",k<i?"on":"")));return d};
@@ -73,7 +73,7 @@ if(q.t=="ph")q.l.forEach((l,k)=>{const r=h("div","ph"),x=h("input");x.type="text
 else if(q.t=="gr"){cur=(ans[i]||[]).slice();q.s.forEach((s,k)=>{c.append(h("div","sc","abcdef"[k]+". "+s));const o=h("div","opts");LK.forEach((key,m)=>{const p=h("button","p"+(cur[k]==key?" s":""),L[m]);p.onclick=()=>{cur[k]=key;[...o.children].forEach(z=>z.classList.remove("s"));p.classList.add("s")};o.append(p)});c.append(o)})}
 else{const x=h("input");x.type="text";x.autocomplete="off";x.setAttribute("autocorrect","off");x.spellcheck=false;x.autocapitalize="none";x.value=ans[i]||"";cur=x.value;x.oninput=()=>cur=x.value;c.append(x)}
 const r=h("div","row"),bk=h("button","g","Back"),nx=h("button",0,i==Q.length-1?"Finish":"Next");bk.disabled=i==0;bk.onclick=()=>{ans[i]=cur;i--;quiz()};nx.onclick=()=>{ans[i]=cur;if(i==Q.length-1)finish();else{i++;quiz()}};r.append(bk,nx);c.append(r);A.append(c)}
-const summary=p=>Q.map((q,k)=>(k+1)+". "+(k==0?Q[0].l.map((l,z)=>l+"="+((p.a[0]||[])[z]||"-")).join(", "):Array.isArray(p.a[k])?p.a[k].join(", "):p.a[k]||"(blank)")+" ["+(mark(q,p.a[k])==1?"correct":mark(q,p.a[k])>0?"partial":"wrong)+"]").join("\n");
+const summary=p=>Q.map((q,k)=>(k+1)+". "+(k==0?Q[0].l.map((l,z)=>l+"="+((p.a[0]||[])[z]||"-")).join(", "):Array.isArray(p.a[k])?p.a[k].join(", "):p.a[k]||"(blank)")+" ["+(mark(q,p.a[k])==1?"correct":mark(q,p.a[k])>0?"partial":"wrong")+"]").join("\n");
 function pack(){const s=Q.reduce((t,q,k)=>t+mark(q,ans[k]),0);return{n:name,s:+s.toFixed(1),a:ans,d:new Date().toISOString().slice(0,16).replace("T"," ")}}
 async function finish(){i=Q.length;const p=pack(),pc=p.s/Q.length;A.replaceChildren(flags(),h("h1",0,"Well done, "+name.split(" ")[0]+"!"));
 const c=h("div","card in"),NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("viewBox","0 0 120 120");sv.setAttribute("width","170");sv.setAttribute("class","ring");
@@ -90,7 +90,7 @@ if(navigator.share){const b=h("button",0,"Share my result");b.onclick=()=>naviga
 if(INSTRUCTOR_EMAIL){const a=h("a","btn","Email my result");a.href="mailto:"+INSTRUCTOR_EMAIL+"?subject="+encodeURIComponent("SRC Knowledge Check - "+p.n)+"&body="+encodeURIComponent(msg);bx.append(a)}
 c.append(bx);
 const rv=h("div");Q.forEach((q,k)=>{const m=mark(q,ans[k]),d=h("div","rv "+(m==1?"ok":m>0?"pt":"bad"));d.append(h("b",0,(k+1)+". "+q.q));
-const a=ans[k],sh=q.t=="ph"||q.t=="gr"?(q.t=="gr"?q.a.map((x,z)=>"abcdef"[z]+" "+(a&&a[z]?L[LK.indexOf(a[z])]:"–")).join(" · "):Q[0].l.map((l,z)=>l+"="+((a||[])[z]||"–")).join(", ")):a;d.append(h("div","n","You: "+(sh||"(blank)")));if(m<1)d.append(h("div",0,"Answer: "+q.k));rv.append(d)});A.append(rv)}
+const a=ans[k],sh=q.t=="ph"||q.t=="gr"?(q.t=="gr"?q.a.map((x,z)=>"abcdef"[z]+" "+(a&&a[z]?L[LK.indexOf(a[z])]:"–")).join(" · "):Q[0].l.map((l,z)=>l+"="+((a||[])[z]||"–")).join(", ")):a;d.append(h("div","n","You: "+(sh||("(blank)"))));if(m<1)d.append(h("div",0,"Answer: "+q.k));rv.append(d)});A.append(rv)}
 
 start();
 
